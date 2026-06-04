@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans antialiased transition-colors duration-300 bg-gray-50 text-gray-900;
+  }
+  
+  body.dark {
+    @apply bg-zinc-950 text-zinc-100;
+  }
+}
+
+/* Custom micro-animations and utility styles */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+}
+
+/* Glassmorphism utility for light & dark modes */
+.glass-panel {
+  @apply bg-white/70 backdrop-blur-md border border-gray-200/50;
+}
+
+.dark .glass-panel {
+  @apply bg-zinc-900/70 backdrop-blur-md border border-zinc-800/50;
+}
