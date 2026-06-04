@@ -42,7 +42,7 @@ function AppContent() {
   const fetchPhotos = async () => {
     setPhotosLoading(true);
     try {
-      const res = await fetch('/api/photos');
+      const res = await fetch('https://antigravity-photo-gallery-server.onrender.com/api/photos');
       if (res.ok) {
         const data = await res.json();
         setPhotos(data);
@@ -58,7 +58,7 @@ function AppContent() {
 
   const handleUploadPhoto = async (newPhotoData) => {
     try {
-      const res = await fetch('/api/photos', {
+      const res = await fetch('https://antigravity-photo-gallery-server.onrender.com/api/photos', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newPhotoData),
@@ -80,7 +80,7 @@ function AppContent() {
   const handleDeletePhoto = async () => {
     if (!photoToDelete) return;
     try {
-      const res = await fetch(`/api/photos/${photoToDelete._id}`, {
+      const res = await fetch(`https://antigravity-photo-gallery-server.onrender.com/api/photos/${photoToDelete._id}`, {
         method: 'DELETE',
       });
 
